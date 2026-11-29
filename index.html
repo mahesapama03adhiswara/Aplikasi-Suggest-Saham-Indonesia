@@ -30,13 +30,7 @@
       <button class="btn block" id="auth-btn" type="submit">Masuk</button>
     </form>
     <div class="srv">
-      <button class="linkbtn" id="srv-toggle" type="button">Pengaturan server (Google Sheets)</button>
-      <div id="srv-box" hidden style="margin-top:10px">
-        <label class="f"><span>URL Web App Apps Script (berakhiran /exec)</span><input id="srv-url" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off"></label>
-        <div class="row-btns" style="justify-content:flex-start"><button class="btn sm" id="srv-save" type="button">Simpan &amp; uji</button><button class="btn sm ghost" id="srv-clear" type="button">Pakai mode demo</button></div>
-        <p class="xs mu" id="srv-msg" style="margin-top:8px"></p>
-      </div>
-      <p class="xs mu" id="mode-note" style="margin-top:10px"></p>
+      <p class="xs mu" id="mode-note"></p>
     </div>
   </div>
 </div>
@@ -67,7 +61,17 @@
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true"></div>
 <div id="toast" aria-live="polite"></div>
 
-<script src="config.js"></script>
+<script>
+  /* ================================================================
+   *  PENGATURAN SERVER — isi di sini SATU KALI
+   *  Tempel URL Web App Google Apps Script (berakhiran /exec) di antara tanda kutip.
+   *  Contoh: API_URL: 'https://script.google.com/macros/s/AKfycb.../exec'
+   *  Kosongkan ('') untuk MODE DEMO (data lokal di browser, harga simulasi).
+   * ================================================================ */
+  window.APP_CONFIG = {
+    API_URL: ''
+  };
+</script>
 <script src="engine.js"></script>
 <script src="demo.js"></script>
 <script src="api.js"></script>

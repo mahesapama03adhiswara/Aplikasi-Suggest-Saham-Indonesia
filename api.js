@@ -12,8 +12,8 @@
   };
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id' + Date.now() + Math.random().toString(16).slice(2));
 
-  function getUrl() { return (LS.get('ihsg.apiUrl', null) || (root.APP_CONFIG && root.APP_CONFIG.API_URL) || '').trim(); }
-  function setUrl(u) { u ? LS.set('ihsg.apiUrl', u.trim()) : LS.del('ihsg.apiUrl'); }
+  // URL server hanya dibaca dari index.html (window.APP_CONFIG.API_URL)
+  function getUrl() { return String((root.APP_CONFIG && root.APP_CONFIG.API_URL) || '').trim(); }
   const isRemote = () => !!getUrl();
 
   /* ---------- Remote ---------- */
@@ -162,7 +162,7 @@
 
   root.API = {
     get: () => (isRemote() ? Remote : Local),
-    isRemote, getUrl, setUrl,
+    isRemote, getUrl,
     clearLocal() { Object.keys(localStorage).filter(k => k.startsWith('ihsg.local.')).forEach(k => localStorage.removeItem(k)); }
   };
 })(typeof self !== 'undefined' ? self : this);

@@ -1,7 +1,7 @@
 /* sw.js — Service worker: cache shell aplikasi agar bisa dibuka offline.
  * Panggilan ke server data (Apps Script) TIDAK pernah di-cache. */
 const CACHE = 'ihsg-signal-v2';
-const SHELL = ['./', 'index.html', 'style.css', 'config.js', 'engine.js', 'demo.js', 'api.js', 'chart.js', 'app.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
+const SHELL = ['./', 'index.html', 'style.css', 'engine.js', 'demo.js', 'api.js', 'chart.js', 'app.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

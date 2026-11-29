@@ -15,7 +15,6 @@ daftar & login, dengan **Google Spreadsheet sebagai database**.
 | `api.js` | Lapisan data: Google Sheets (produksi) atau localStorage (demo) |
 | `demo.js` | Data SIMULASI + fundamental CONTOH untuk 31 emiten |
 | `apps-script/Code.gs` | Backend Google Apps Script (akun, sesi, portofolio, harga) |
-| `config.js` | Tempat mengisi URL server |
 | `manifest.json`, `sw.js`, `icons/` | PWA (instal & offline) |
 
 ## Cara pakai cepat (Mode Demo)
@@ -27,7 +26,7 @@ Daftar akun (username + password; email opsional) → data tersimpan di browser.
 2. **Extensions → Apps Script**. Hapus isi default, tempel isi `apps-script/Code.gs`, simpan.
 3. Pilih fungsi `setup` → **Run** → setujui izin. Sheet `Users, Sessions, Portfolio, Watchlist, Fundamental, Settings` dibuat otomatis.
 4. **Deploy → New deployment → Web app**: *Execute as* **Me**, *Who has access* **Anyone** → Deploy. Salin URL berakhiran `/exec`.
-5. Di aplikasi: layar login → **Pengaturan server** → tempel URL → *Simpan & uji*. (Atau isi `API_URL` di `config.js`.)
+5. Buka `index.html` dengan editor teks, cari blok **PENGATURAN SERVER**, tempel URL di `API_URL: '…'`, simpan. Tidak ada pengaturan lain di layar login.
 6. Daftar akun. Semua akun & input (lot, fundamental, pengaturan) kini tersimpan di spreadsheet.
 7. Setelah mengubah kode Apps Script (mis. memperbarui `Code.gs` untuk fitur berita), pilih **Deploy → Manage deployments → ✏️ → Version: New version → Deploy** agar perubahan aktif. Pertama kali memakai berita, Google meminta izin tambahan (akses URL eksternal) — setujui.
 

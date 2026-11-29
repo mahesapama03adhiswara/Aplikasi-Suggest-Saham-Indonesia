@@ -642,7 +642,7 @@
         <div class="card">
           <h3>Server data</h3>
           <p class="sm mu">${rm ? 'Terhubung ke Google Apps Script:<br><span class="xs" style="word-break:break-all">' + esc(API.getUrl()) + '</span>' : 'Belum terhubung ke Google Sheets. Aplikasi memakai penyimpanan lokal & harga simulasi.'}</p>
-          <p class="xs mu" style="margin-top:6px">Untuk mengganti server, keluar lalu buka “Pengaturan server” di layar masuk.</p>
+          <p class="xs mu" style="margin-top:6px">URL server diatur di bagian <code>API_URL</code> pada file <code>index.html</code>.</p>
           ${!rm ? '<div class="row-btns" style="justify-content:flex-start;margin-top:10px"><button class="btn sm danger" data-act="wipe-local">Hapus semua data demo lokal</button></div>' : ''}
         </div>
         <div class="card">
@@ -746,8 +746,7 @@
     $('#auth-err').textContent = '';
   }
   function authNote() {
-    $('#mode-note').textContent = API.isRemote() ? 'Terhubung ke Google Sheets — akun & data Anda tersimpan di spreadsheet pemilik aplikasi.' : 'Mode demo: akun & data hanya tersimpan di browser ini, dan harga adalah simulasi. Hubungkan Google Sheets lewat “Pengaturan server”.';
-    $('#srv-url').value = API.getUrl();
+    $('#mode-note').textContent = API.isRemote() ? 'Terhubung ke Google Sheets — akun & data Anda tersimpan di spreadsheet.' : 'Mode demo: akun & data hanya tersimpan di browser ini, dan harga adalah simulasi. Isi API_URL di index.html untuk memakai Google Sheets.';
   }
   async function doAuth() {
     const err = $('#auth-err'), btn = $('#auth-btn'), u = $('#a-user').value.trim(), p = $('#a-pass').value;
@@ -768,16 +767,6 @@
   }
   $('#tab-login').onclick = () => setAuthMode('login');
   $('#tab-reg').onclick = () => setAuthMode('reg');
-  $('#srv-toggle').onclick = () => { $('#srv-box').hidden = !$('#srv-box').hidden; };
-  $('#srv-save').onclick = async () => {
-    const url = $('#srv-url').value.trim(), msg = $('#srv-msg'), old = API.getUrl();
-    if (!/^https:\/\/.+/i.test(url)) { msg.textContent = 'URL harus diawali https://'; return; }
-    API.setUrl(url); msg.textContent = 'Menguji koneksi…';
-    try { await API.get().ping(); msg.textContent = 'Terhubung ✓ — silakan daftar/masuk.'; }
-    catch (e) { API.setUrl(old); msg.textContent = 'Gagal: ' + e.message; }
-    authNote();
-  };
-  $('#srv-clear').onclick = () => { API.setUrl(''); $('#srv-msg').textContent = 'Mode demo aktif.'; authNote(); };
 
   function showAuth() {
     $('#app').classList.add('hidden'); $('#auth').classList.remove('hidden');
